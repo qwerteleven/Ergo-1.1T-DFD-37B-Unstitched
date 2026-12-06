@@ -1,6 +1,8 @@
 # Ergo-1.1T-DFD: Can We Collapse a 1.1T-Parameter MoE into a Dense Model Without Training Data?
 ### An Open Research Experiment & Call for Community Collaboration
 
+weights on huggingface: https://huggingface.co/qwerteleven11/Ergo-1.1T-DFD-37B-Unstitched
+
 This repository documents an ongoing, open-science attempt to compress a frontier Mixture-of-Experts model (**Amazon-FMR/Ergo**, ~1.1T total parameters / 626 GB in MXFP4) into a **~36.8B parameter dense model** (~21 GB in 4-bit) using **layer-wise, data-free functional distillation** followed by lightweight end-to-end stitching.
 
 > **Status & Call for Help:** The first stage (collapsing all 63 MoE layers of 256 experts each into dense MLPs using calibrated noise alone) succeeded with **0.91–0.97 cosine similarity** per layer on a single RTX 5090. However, the second stage (**end-to-end cross-layer stitching**) has hit a convergence plateau (`loss ~ 7.3`) due to strict single-GPU memory limits (32 GB VRAM) and lack of deeper expertise in large-scale post-distillation alignment. **I am opening all code, findings, and failure logs to the community to help solve the final stitching bottleneck.**
